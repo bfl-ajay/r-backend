@@ -9,7 +9,7 @@ RUN apk add --no-cache python3 make g++
 
 # Copy package files
 COPY package*.json ./
-COPY tsconfig.json .eslintrc.json ./
+COPY tsconfig.json ./
 
 # Install dependencies
 RUN npm ci --legacy-peer-deps
@@ -35,8 +35,8 @@ COPY --from=builder /build/dist ./dist
 COPY --from=builder /build/package*.json ./
 COPY --from=builder /build/node_modules ./node_modules
 
-# Copy Prisma schema if exists
-COPY prisma ./prisma 2>/dev/null || true
+# Copy Prisma schema
+COPY prisma ./prisma
 
 # Expose port
 EXPOSE 8080
